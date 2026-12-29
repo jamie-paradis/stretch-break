@@ -1,4 +1,4 @@
-const CACHE='stretch-break-1.2.30-web.1';
+const CACHE='stretch-break-1.2.31-web.1';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('stretch-break-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
